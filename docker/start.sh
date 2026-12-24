@@ -14,5 +14,6 @@ if ! grep -q '^APP_KEY=.' .env; then
 fi
 
 php artisan migrate --no-interaction
+php artisan db:seed --class=DemoSeeder --no-interaction
 chown -R www-data:www-data storage bootstrap/cache
 exec php-fpm -F
