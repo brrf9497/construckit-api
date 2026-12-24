@@ -12,6 +12,8 @@ class Equipment extends Model
 {
     use HasFactory, SoftDeletes;
 
+    public const TIME_ZONE = 'America/Santiago';
+
     protected $table = 'equipment';
 
     protected $fillable = [
