@@ -47,7 +47,7 @@ Si falta una lectura de referencia o las horas son cero, devolver `null` en L/h 
 
 ## Ejemplo reproducible para el reporte
 
-Equipo CAM-001, rango del 1 al 7 de abril de 2025, ambas fechas incluidas.
+Equipo CAM-001, rango del 1 al 7 de abril de 2026, ambas fechas incluidas.
 
 | Fecha | Operación | Horómetro (h) | Litros | CLP |
 |---|---|---:|---:|---:|

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operación de equipos · ConstrucKIT</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#172b39;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:black;color:#172b39;font:16px/1.5 system-ui,sans-serif}
 header{background:#102939;color:white;border-top:4px}nav,main{max-width:1080px;margin:auto;padding:20px 5%}
 nav{display:flex;align-items:center;justify-content:space-between}strong{font-size:22px;letter-spacing:-1px}strong span{color:#FFAA13}
 h1{letter-spacing:-.04em;font-size:clamp(26px,4vw,38px);margin:10px 0 22px}h2{font-size:18px;margin:0 0 16px}
@@ -22,13 +22,12 @@ section{margin-top:28px;overflow:auto}table{width:100%;text-align:left;border-co
 </head>
 <body>
 <header><nav><img src="{{ asset('images/logo.png') }}"
-     alt="ConstrucKIT"
      class="logo"><button id="exit" hidden>Cerrar sesión</button></nav></header>
 <main>
 <form id="login">
 <h2>Acceso a la flota</h2>
 <label>Correo<input name="email" type="email" value="{{ app()->isLocal() ? 'demo@example.test' : '' }}" autocomplete="username"required></label>
-<label>Contraseña<input name="password"type="password"value="{{ app()->isLocal() ? 'DemoLocal2025!' : '' }}"autocomplete="current-password"required></label>
+<label>Contraseña<input name="password"type="password"value="{{ app()->isLocal() ? 'DemoLocal2026!' : '' }}"autocomplete="current-password"required></label>
 <button>Ingresar</button>
 </form>
 <p id="message" role="status"></p>
@@ -36,8 +35,8 @@ section{margin-top:28px;overflow:auto}table{width:100%;text-align:left;border-co
 <h1>CONSUMOS Y GASTOS</h1>
 <form id="filters">
 <label>Equipo<select id="equipment" required></select></label>
-<label>Desde<input id="from" type="date" value="2025-04-01" required></label>
-<label>Hasta<input id="to" type="date" value="2025-04-07" required></label>
+<label>Desde<input id="from" type="date" value="2026-04-01" required></label>
+<label>Hasta<input id="to" type="date" value="2026-04-07" required></label>
 <button>Consultar</button>
 </form>
 <p id="summary" aria-live="polite"></p>

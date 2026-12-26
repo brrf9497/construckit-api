@@ -15,9 +15,9 @@ class FleetTest extends TestCase
 
     private const BASE = '/api/v1/equipment';
 
-    private const FUEL = ['loaded_at' => '2025-04-05T10:30:00-03:00', 'liters' => 10.125, 'amount_clp' => 11000];
+    private const FUEL = ['loaded_at' => '2026-04-05T10:30:00-03:00', 'liters' => 10.125, 'amount_clp' => 11000];
 
-    private const SERVICE = ['maintenance_date' => '2025-04-05', 'type' => 'preventive', 'cost_clp' => 0, 'description' => 'Garantía'];
+    private const SERVICE = ['maintenance_date' => '2026-04-05', 'type' => 'preventive', 'cost_clp' => 0, 'description' => 'Garantía'];
 
     protected function beforeRefreshingDatabase(): void
     {
@@ -76,7 +76,7 @@ class FleetTest extends TestCase
         $equipment = Equipment::factory()->create();
         $url = self::BASE.'/'.$equipment->id;
         $this->postJson("$url/maintenances", self::SERVICE + ['hour_meter' => 1])->assertCreated();
-        foreach ([['liters' => 0], ['loaded_at' => '2025-04-04 10:00:00']] as $override) {
+        foreach ([['liters' => 0], ['loaded_at' => '2026-04-04 10:00:00']] as $override) {
             $this->postJson("$url/fuel-loads", $override + self::FUEL + ['hour_meter' => 2])->assertUnprocessable();
         }
         $this->assertSame('1.00', $equipment->refresh()->current_hour_meter);
@@ -91,7 +91,7 @@ class FleetTest extends TestCase
         $this->assertDatabaseCount('fuel_loads', 3);
         Equipment::factory()->create()->fuelLoads()->create(self::FUEL + ['hour_meter' => 999]);
         $id = Equipment::where('internal_code', 'CAM-001')->sole()->id;
-        $this->getJson(self::BASE."/$id/report?from=2025-04-01&to=2025-04-07")->assertOk()
+        $this->getJson(self::BASE."/$id/report?from=2026-04-01&to=2026-04-07")->assertOk()
             ->assertJsonPath('data.total_liters', 100)
             ->assertJsonPath('data.total_fuel_cost_clp', 120000)
             ->assertJsonPath('data.total_maintenance_cost_clp', 40000)
@@ -103,14 +103,14 @@ class FleetTest extends TestCase
     {
         Sanctum::actingAs(User::factory()->create());
         $url = self::BASE.'/'.Equipment::factory()->create()->id;
-        $report = "$url/report?from=2025-01-02&to=2025-01-02";
-        $this->getJson("$url/report?from=2025-01-02&to=2025-01-01")->assertUnprocessable();
+        $report = "$url/report?from=2026-01-02&to=2026-01-02";
+        $this->getJson("$url/report?from=2026-01-02&to=2026-01-01")->assertUnprocessable();
         $this->getJson($report)->assertJsonPath('data.total_liters', 0)->assertJsonPath('data.average_liters_per_hour', null);
-        foreach (['2025-01-02T02:59:59Z', '2025-01-03T02:59:59Z', '2025-01-03T03:00:00Z'] as $time) {
+        foreach (['2026-01-02T02:59:59Z', '2026-01-03T02:59:59Z', '2026-01-03T03:00:00Z'] as $time) {
             $this->postJson("$url/fuel-loads", ['loaded_at' => $time, 'hour_meter' => 10] + self::FUEL)->assertCreated();
         }
         $this->getJson($report)->assertJsonPath('data.total_liters', 10.125)->assertJsonPath('data.average_liters_per_hour', null);
-        $this->getJson("$url/report?from=2025-01-01&to=2025-01-03")->assertJsonPath('data.operating_hours', null);
+        $this->getJson("$url/report?from=2026-01-01&to=2026-01-03")->assertJsonPath('data.operating_hours', null);
     }
 
     public function test_due_is_strict_and_ignores_correctives(): void

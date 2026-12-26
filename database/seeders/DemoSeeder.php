@@ -20,7 +20,7 @@ class DemoSeeder extends Seeder
         DB::transaction(function () {
             User::firstOrCreate(['email' => 'demo@example.test'], [
                 'name' => 'Supervisor de prueba',
-                'password' => 'DemoLocal2025!',
+                'password' => 'DemoLocal2026!',
             ]);
 
             $truck = $this->equipment('CAM-001', 'Camión', 'Volvo', 'FH', 1030);
@@ -32,7 +32,7 @@ class DemoSeeder extends Seeder
                 return;
             }
 
-            foreach ([['2025-04-01', 60, 1010], ['2025-04-05', 40, 1020], ['2025-04-08', 30, 1030]] as [$date, $liters, $meter]) {
+            foreach ([['2026-04-01', 60, 1010], ['2026-04-05', 40, 1020], ['2026-04-08', 30, 1030]] as [$date, $liters, $meter]) {
                 $truck->fuelLoads()->create([
                     'loaded_at' => $date.' 15:00:00',
                     'liters' => $liters,
@@ -41,9 +41,9 @@ class DemoSeeder extends Seeder
                 ]);
             }
             $truck->maintenances()->createMany([
-                ['maintenance_date' => '2025-03-31', 'type' => MaintenanceType::Preventive, 'hour_meter' => 1000, 'cost_clp' => 90000, 'description' => 'Cambio de filtros'],
-                ['maintenance_date' => '2025-04-03', 'type' => MaintenanceType::Corrective, 'hour_meter' => 1015, 'cost_clp' => 25000, 'description' => 'Reparación de fuga'],
-                ['maintenance_date' => '2025-04-07', 'type' => MaintenanceType::Corrective, 'hour_meter' => 1025, 'cost_clp' => 15000, 'description' => 'Cambio de foco'],
+                ['maintenance_date' => '2026-03-31', 'type' => MaintenanceType::Preventive, 'hour_meter' => 1000, 'cost_clp' => 90000, 'description' => 'Cambio de filtros'],
+                ['maintenance_date' => '2026-04-03', 'type' => MaintenanceType::Corrective, 'hour_meter' => 1015, 'cost_clp' => 25000, 'description' => 'Reparación de fuga'],
+                ['maintenance_date' => '2026-04-07', 'type' => MaintenanceType::Corrective, 'hour_meter' => 1025, 'cost_clp' => 15000, 'description' => 'Cambio de foco'],
             ]);
         });
     }
