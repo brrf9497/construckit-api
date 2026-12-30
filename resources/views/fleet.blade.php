@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operación de equipos · ConstrucKIT</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:black;color:#172b39;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:white;color:#172b39;font:16px/1.5 system-ui,sans-serif}
 header{background:#102939;color:white;border-top:4px}nav,main{max-width:1080px;margin:auto;padding:20px 5%}
 nav{display:flex;align-items:center;justify-content:space-between}strong{font-size:22px;letter-spacing:-1px}strong span{color:#FFAA13}
 h1{letter-spacing:-.04em;font-size:clamp(26px,4vw,38px);margin:10px 0 22px}h2{font-size:18px;margin:0 0 16px}
@@ -18,16 +18,19 @@ nav button{color:white;background:none;font-size:14px;width:auto;margin:0}
 #login{max-width:410px;margin:8vh auto;grid-template-columns:1fr}article{align-self:stretch}b{display:block;font-size:clamp(18px,2vw,24px);margin-top:8px;overflow-wrap:anywhere}
 section{margin-top:28px;overflow:auto}table{width:100%;text-align:left;border-collapse:collapse}th,td{padding:10px 6px;border-top:1px solid #e2e8ec;white-space:nowrap}th{font-size:13px;color:#456073}
 [hidden]{display:none!important}#message{color:#8b3915}#more{width:auto;background:#e8eef1}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:740px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.metrics{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><nav><img src="{{ asset('images/logo.png') }}"
-     class="logo"><button id="exit" hidden>Cerrar sesión</button></nav></header>
+     class="logo" alt="ConstrucKIT"><button id="exit" hidden>Cerrar sesión</button></nav></header>
 <main>
 <form id="login">
 <h2>Acceso a la flota</h2>
-<label>Correo<input name="email" type="email" value="{{ app()->isLocal() ? 'demo@example.test' : '' }}" autocomplete="username"required></label>
-<label>Contraseña<input name="password"type="password"value="{{ app()->isLocal() ? 'DemoLocal2026!' : '' }}"autocomplete="current-password"required></label>
+<label>Correo<input name="email" type="email" value="{{ app()->isLocal() ? 'demo@example.test' : '' }}" autocomplete="username" required></label>
+<label>Contraseña<input name="password" type="password" value="{{ app()->isLocal() ? 'DemoLocal2026!' : '' }}" autocomplete="current-password" required></label>
 <button>Ingresar</button>
 </form>
 <p id="message" role="status"></p>
@@ -35,8 +38,8 @@ section{margin-top:28px;overflow:auto}table{width:100%;text-align:left;border-co
 <h1>CONSUMOS Y GASTOS</h1>
 <form id="filters">
 <label>Equipo<select id="equipment" required></select></label>
-<label>Desde<input id="from" type="date" value="2026-04-01" required></label>
-<label>Hasta<input id="to" type="date" value="2026-04-07" required></label>
+<label>Desde<input id="from" type="date" value="2026-01-01" required></label>
+<label>Hasta<input id="to" type="date" value="{{ today('America/Santiago')->toDateString() }}" required></label>
 <button>Consultar</button>
 </form>
 <p id="summary" aria-live="polite"></p>
@@ -45,6 +48,8 @@ section{margin-top:28px;overflow:auto}table{width:100%;text-align:left;border-co
 <article><small>Combustible · CLP</small><b id="fuel">—</b></article>
 <article><small>Mantenciones · CLP</small><b id="cost">—</b></article>
 <article><small>Consumo estimado</small><b id="rate">—</b></article>
+{{-- <article><small>Costo total · CLP</small><b id="totalCost">—</b></article> --}}
+<article><small>Costo de máquina · CLP/H</small><b id="hourlyCost">—</b></article>
 </div>
 <section>
 <h2>Preventivas pendientes en la flota actual</h2>
@@ -99,7 +104,7 @@ async function run(button, action) {
 }
 
 function clearReport() {
-    for (const id of ['liters','fuel','cost','rate']) el(id).textContent = '—';
+    for (const id of ['liters','fuel','cost','rate',/*'totalCost',*/'hourlyCost']) el(id).textContent = '—';
     el('summary').textContent = '';
 }
 
@@ -115,6 +120,9 @@ async function report() {
     el('liters').textContent = fmt(data.total_liters) + ' L';
     el('fuel').textContent = money(data.total_fuel_cost_clp);
     el('cost').textContent = money(data.total_maintenance_cost_clp);
+    // el('totalCost').textContent = money(data.total_cost_clp);
+    el('hourlyCost').textContent = data.cost_per_hour_clp == null
+        ? 'Sin referencia' : money(data.cost_per_hour_clp) + '/h';
     const rate = data.average_liters_per_hour;
     el('rate').textContent = rate === null ? 'Sin referencia' : fmt(rate) + ' L/h';
     el('summary').textContent = [data.internal_code, data.period.from + ' al ' + data.period.to,

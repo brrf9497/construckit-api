@@ -88,7 +88,7 @@ class FleetTest extends TestCase
         Sanctum::actingAs(User::factory()->create());
         $this->seed(DemoSeeder::class);
         $this->seed(DemoSeeder::class);
-        $this->assertDatabaseCount('fuel_loads', 3);
+        $this->assertSame(3, Equipment::where('internal_code', 'CAM-001')->sole()->fuelLoads()->count());
         Equipment::factory()->create()->fuelLoads()->create(self::FUEL + ['hour_meter' => 999]);
         $id = Equipment::where('internal_code', 'CAM-001')->sole()->id;
         $this->getJson(self::BASE."/$id/report?from=2026-04-01&to=2026-04-07")->assertOk()

@@ -27,7 +27,8 @@ class DemoSeeder extends Seeder
             $this->equipment('EXC-001', 'Excavadora', 'Caterpillar', '320', 250.01);
             $this->equipment('GEN-001', 'Generador', 'Cummins', 'C90', 250);
 
-            // Un reinicio no debe duplicar movimientos ni restablecer cambios del usuario.
+            $this->seedMachineCost();
+
             if (! $truck->wasRecentlyCreated) {
                 return;
             }
@@ -46,6 +47,29 @@ class DemoSeeder extends Seeder
                 ['maintenance_date' => '2026-04-07', 'type' => MaintenanceType::Corrective, 'hour_meter' => 1025, 'cost_clp' => 15000, 'description' => 'Cambio de foco'],
             ]);
         });
+    }
+
+    private function seedMachineCost(): void
+    {
+        $truck = $this->equipment('EXC-TEST-001', 'Excavadora', 'Caterpillar', '320', 1050);
+        if (! $truck->wasRecentlyCreated) {
+            return;
+        }
+
+        $truck->initial_hour_meter = 1000;
+        $truck->save();
+
+        $truck->fuelLoads()->createMany([
+            ['loaded_at' => '2026-12-01 13:00:00', 'liters' => 100, 'amount_clp' => 100000, 'hour_meter' => 1010],
+            ['loaded_at' => '2026-12-03 13:00:00', 'liters' => 200, 'amount_clp' => 200000, 'hour_meter' => 1050],
+        ]);
+        $truck->maintenances()->create([
+            'maintenance_date' => '2026-12-03',
+            'type' => MaintenanceType::Corrective,
+            'hour_meter' => 1050,
+            'cost_clp' => 50000,
+            'description' => 'Reparación de bomba',
+        ]);
     }
 
     private function equipment(string $code, string $type, string $brand, string $model, float $meter): Equipment

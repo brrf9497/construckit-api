@@ -17,7 +17,11 @@ class EquipmentController extends Controller
 
     public function store(EquipmentRequest $request): JsonResponse
     {
-        return response()->json(['data' => Equipment::create($request->validated())], 201);
+        $equipment = new Equipment($request->validated());
+        $equipment->initial_hour_meter = $equipment->current_hour_meter;
+        $equipment->save();
+
+        return response()->json(['data' => $equipment], 201);
     }
 
     public function show(Equipment $equipment): JsonResponse

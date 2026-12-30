@@ -127,3 +127,28 @@ Configuraría respaldos diarios en Cloud SQL y probaría restaurar uno en una in
 2. Si el notebook deja a una persona sin poder trabajar, intentaría conseguirle un equipo de reemplazo y le diría cuándo podría entregárselo.
 3. Para el correo, probaría el acceso web y revisaría si tiene bloqueos. Si afecta a varias personas o impide completar una tarea urgente, le daría prioridad.
 4. Con los casos urgentes cubiertos, retomaría el desarrollo. Confirmaría la hora de entrega y acordaría con cada usuario cuándo volvería a contactarlo si su problema sigue abierto.
+
+
+
+----------------------------------------------------------------------------------------------------------------------------
+
+
+
+## TEST REUNIÓN
+
+Agregué al reporte el indicador requerido en la reunión, considerando los gastos de combustible y mantenciones del período definido.
+
+### Instrucciones
+
+Si el proyecto ya se encuentra en ejecución, aplicar las migraciones y cargar los datos de ejemplo.
+
+```sh
+docker compose exec app php artisan migrate
+docker compose exec app php artisan db:seed --class=DemoSeeder
+```
+
+Desde el panel, seleccionar el equipo `EXC-TEST-001` y consultar desde el 1 hasta el 3 de diciembre de 2026 (o cualquiera anterior a 1 de diciembre hasta después del 3 de diciembre).
+
+```sh
+docker compose exec app php artisan test --filter=MachineCostTest
+```
