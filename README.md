@@ -138,6 +138,12 @@ Configuraría respaldos diarios en Cloud SQL y probaría restaurar uno en una in
 
 Agregué al reporte el indicador requerido en la reunión, considerando los gastos de combustible y mantenciones del período definido.
 
+Para incorporar este indicador aproveché la consulta de reportes existente en `EquipmentReport.php`, donde ya obtenía los gastos de combustible, mantenciones y horas de uso del equipo.
+
+Durante la implementación me fijé en que al registrar la primera operación de un equipo, perdía la referencia de su horómetro inicial. Para solucionar esto, agregué el campo `initial_hour_meter` mediante una migración y ajusté el registro de equipos para conservar ese valor.
+
+Finalmente, incorporé el indicador al panel de consulta, agregué un caso de ejemplo en `DemoSeeder` y pruebas automatizadas para verificar el cálculo.
+
 ### Instrucciones
 
 Si el proyecto ya se encuentra en ejecución, aplicar las migraciones y cargar los datos de ejemplo.
